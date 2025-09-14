@@ -1,0 +1,5 @@
+{
+  "name": "rottnest-plugin",
+  "private": true,
+  "workspaces": ["rottnest-plugin", "rottnest-noarch"]
+}
