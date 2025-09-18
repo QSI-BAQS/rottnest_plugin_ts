@@ -42,13 +42,19 @@ class WorkspaceTabBar extends React
  * Workspace Zone that is used within the rottnest ui
  */
 export class ArchWorkspaceZone extends React.Component {
-    state = {
+    static ArchStyleDefault = {
         selectedTab: '',
         workTab: '',
         workTabUnavailable: '',
         workspaceTabBar: '',
         workspaceZone: '',
     };
+    state = {
+        ...ArchWorkspaceZone.ArchStyleDefault
+    };
+    static SetArchWorkspaceZoneDefault(styleObj) {
+        ArchWorkspaceZone.ArchStyleDefault = styleObj;
+    }
     /**
      * Sets the style of the ArchZoneStyleMap
      */

@@ -19,7 +19,9 @@ export type ArchWorkspaceZoneData = {
  * Workspace Zone that is used within the rottnest ui
  */
 export declare class ArchWorkspaceZone extends React.Component<ArchWorkspaceZoneData, ArchZoneStyleMap> {
+    static ArchStyleDefault: ArchZoneStyleMap;
     state: ArchZoneStyleMap;
+    static SetArchWorkspaceZoneDefault(styleObj: ArchZoneStyleMap): void;
     /**
      * Sets the style of the ArchZoneStyleMap
      */
