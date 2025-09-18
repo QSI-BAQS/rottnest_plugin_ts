@@ -22,12 +22,6 @@ export type ArchWorkspaceData = {
 export declare interface ArchZoneComponent extends React.Component<ArchWorkspaceZoneData, {}> {
 }
 /**
- * Workspace Zone that is used within the rottnest ui
- */
-export declare interface ArchWorkspaceZone extends React.Component<ArchWorkspaceZoneData, {}> {
-    render(): ReactElement;
-}
-/**
  * Container that will refer to the architecture
  * and the current ui context
  */
