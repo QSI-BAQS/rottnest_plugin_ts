@@ -10,8 +10,9 @@
   "keywords": [],
   "author": "",
   "license": "MIT",
+  "main": "schema/index.js",
   "type": "module",
-  "types": "src/index.d.ts",
+  "types": "schema/index.d.ts",
   "devDependencies": {
     "typescript": "~5.6.2",
     "typescript-eslint": "^8.18.1",
@@ -21,13 +22,6 @@
     "globals": "^15.13.0",
     "jest": "^29.7.0",
     "typescript": "^5.9.2"
-  },
-  "exports": {
-    ".": {
-      "rottnest-plugin": {
-        "default": "./src/index.ts"
-      }
-    }
   },
   "dependencies": {
     "react": "^18.3.1",
