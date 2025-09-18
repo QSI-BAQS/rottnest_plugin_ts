@@ -5,7 +5,8 @@
   "description": "",
   "scripts": {
     "build": "tsc -b",
-    "test": "jest"
+    "test": "jest",
+    "todist": "bash build.sh"
   },
   "keywords": [],
   "author": "",
