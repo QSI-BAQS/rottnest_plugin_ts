@@ -96,13 +96,20 @@ export type ArchWorkspaceZoneData = {
 export class ArchWorkspaceZone 
 	extends React.Component<ArchWorkspaceZoneData, ArchZoneStyleMap> {
 
-	
-	state: ArchZoneStyleMap = {
+	static ArchStyleDefault: ArchZoneStyleMap = {
 		selectedTab: '',
 		workTab: '',
 		workTabUnavailable: '',
 		workspaceTabBar: '',
 		workspaceZone: '',
+	}
+	
+	state: ArchZoneStyleMap = {
+		...ArchWorkspaceZone.ArchStyleDefault
+	}
+
+	static SetArchWorkspaceZoneDefault(styleObj: ArchZoneStyleMap) {
+		ArchWorkspaceZone.ArchStyleDefault = styleObj;	
 	}
 
 	/**
