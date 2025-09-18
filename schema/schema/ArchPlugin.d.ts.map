@@ -1,0 +1,1 @@
+{"version":3,"file":"ArchPlugin.d.ts","sourceRoot":"","sources":["../src/ArchPlugin.ts"],"names":[],"mappings":"AACA;;;;;;;GAOG;AACH,qBAAa,gBAAgB;IAE3B;;OAEG;IACH,MAAM,CAAC,iBAAiB,CAAC,QAAQ,EAAE,MAAM,EAAE,IAAI,EAAE,MAAM,EAAE,QAAQ,EAAE,MAAM;IAIzE;;OAEG;WACU,SAAS,CAAC,QAAQ,EAAE,MAAM;IAKvC;;;OAGG;WACU,gBAAgB,CAAC,GAAG,EAAE,MAAM;CAe1C"}
