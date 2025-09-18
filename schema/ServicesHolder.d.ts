@@ -1,7 +1,12 @@
 import { AppServiceClient } from "./ArchDecls";
-declare type ReactComponentExports = {
-    useState<T>(): (value: T | null) => [T | null, (v: T | null) => void];
-    useRef<T>(): (value: T | null) => [T | null, (v: T | null) => void];
+export type ExportReactRetUseState<T> = [
+    T,
+    React.Dispatch<React.SetStateAction<T>>
+];
+export type ExportReactRetUseRef<T> = React.RefObject<T> | React.MutableRefObject<T> | React.MutableRefObject<undefined> | any;
+export declare type ReactComponentExports = {
+    useState: <T>(value: T | (() => T)) => ExportReactRetUseState<T>;
+    useRef: <T>(value: T) => ExportReactRetUseRef<T>;
     [key: string]: any;
 };
 /**
