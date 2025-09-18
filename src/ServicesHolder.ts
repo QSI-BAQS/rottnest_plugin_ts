@@ -13,6 +13,7 @@ export declare type ReactComponentExports = {
     useState: <T>(value: T| (() => T)) =>
         ExportReactRetUseState<T>
     useRef: <T>(value: T) => ExportReactRetUseRef<T>
+    ArchWorkspaceZone: React.Component
     [key: string]: any;
 };
 /**
