@@ -1,5 +1,30 @@
 {
   "name": "rottnest-plugin",
+  "version": "1.0.0",
   "private": true,
-  "workspaces": ["rottnest-plugin", "rottnest-noarch"]
+  "description": "",
+  "scripts": {
+    "build": "tsc -b",
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "main": "schema/index.js",
+  "types": "schema/index.d.ts",
+  "devDependencies": {
+    "typescript": "~5.6.2",
+    "typescript-eslint": "^8.18.1",
+    "@eslint/js": "^9.17.0",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "globals": "^15.13.0",
+    "jest": "^29.7.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
 }
