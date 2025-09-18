@@ -1,5 +1,11 @@
 import { AppServiceClient } from "./ArchDecls";
 
+declare type ReactComponentExports = {
+ useState<T>(): (value: T | null) => [T | null, (v: T | null) => void];
+ useRef<T>(): (value: T | null) => [T | null, (v: T | null) => void];
+ [key: string]: any
+}
+
 /**
  * Service Declarations
  */
@@ -10,8 +16,7 @@ declare class RefreshService{
 export declare class ComponentService{
  getIcons(): any
 
-
- getReactExports(): any; 
+ getReactExports(): ReactComponentExports; 
 };
 
 declare class NotifyService{};
