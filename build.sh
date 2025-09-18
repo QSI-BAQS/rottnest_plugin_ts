@@ -7,7 +7,7 @@ cd $BUILD_DIR
 npm run build
 
 SCHEMA_SHA=$(cat schema/* | sha256sum | head -c 8)
-
+rm -rf ../schema
 cp -r ./schema ../schema
 cd ..
 git add schema
