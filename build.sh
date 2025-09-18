@@ -15,3 +15,4 @@ cp -r ./build/schema/* ./schema
 git add schema
 git commit -m "BUILD: $SCHEMA_SHA"
 git push origin dist
+git checkout build-dist
