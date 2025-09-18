@@ -7,11 +7,11 @@ cd $BUILD_DIR
 npm run build
 
 SCHEMA_SHA=$(cat ./schema/* | sha256sum | head -c 8)
-rm -rf ../schema
-mkdir ../schema
-cp -r ./schema/* ../schema
 cd ..
-git add schema
 git checkout dist
+rm -rf ./schema
+mkdir ./schema
+cp -r ./build/schema/* ./schema
+git add schema
 git commit -m "BUILD: $SCHEMA_SHA"
 git push origin dist
