@@ -1,3 +1,5 @@
+
+import React from 'react';
 import { AppServiceClient } from "./ArchDecls";
 
 
@@ -57,7 +59,18 @@ declare class RunResultService{
 
  getVolumeSet(): Array<any>
 };
+
+declare class StyleService {
+ root: HTMLElement;
+ refreshService: RefreshService;
+
+ static service: StyleService | null;
+
+ static GetInstance(refreshService:RefreshService): StyleService;
+}
+
 declare class Services{};
+
 
 /**
  * ServicesHolder is the container that will
@@ -84,6 +97,8 @@ export interface ServicesHolder {
   getValidationService(): ValidationService;
 
   getRunResultService(): RunResultService;
+
+  getStyleService(): StyleService;
 
   getZoomService(): ZoomService;
 
