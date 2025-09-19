@@ -52,6 +52,10 @@ declare class StyleService {
     refreshService: RefreshService;
     static service: StyleService | null;
     static GetInstance(refreshService: RefreshService): StyleService;
+    createStyleLink(url: string): HTMLLinkElement;
+    createInlineStyle(data: string): HTMLStyleElement;
+    appendToRootInline(data: string): void;
+    appendToRoot(url: string): void;
 }
 declare class Services {
 }
