@@ -1,3 +1,4 @@
+import React from 'react';
 import { AppServiceClient } from "./ArchDecls";
 export type ExportReactRetUseState<T> = [
     T,
@@ -7,6 +8,7 @@ export type ExportReactRetUseRef<T> = React.RefObject<T> | React.MutableRefObjec
 export declare type ReactComponentExports = {
     useState: <T>(value: T | (() => T)) => ExportReactRetUseState<T>;
     useRef: <T>(value: T) => ExportReactRetUseRef<T>;
+    ArchWorkspaceZone: React.Component;
     [key: string]: any;
 };
 /**
@@ -45,6 +47,12 @@ declare class RunResultService {
     getEndComp(): Array<any>;
     getVolumeSet(): Array<any>;
 }
+declare class StyleService {
+    root: HTMLElement;
+    refreshService: RefreshService;
+    static service: StyleService | null;
+    static GetInstance(refreshService: RefreshService): StyleService;
+}
 declare class Services {
 }
 /**
@@ -63,6 +71,7 @@ export interface ServicesHolder {
     getArchPluginService(): ArchPluginService;
     getValidationService(): ValidationService;
     getRunResultService(): RunResultService;
+    getStyleService(): StyleService;
     getZoomService(): ZoomService;
     getComponentService(): ComponentService;
     getServices(): Services;
