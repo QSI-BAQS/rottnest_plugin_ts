@@ -11,7 +11,9 @@ export declare class ComponentService{
  getIcons(): any
 
 
- getReactExports(): any; 
+ getReactExports(): any;
+
+ getMessageTypes(): any;
 };
 
 declare class NotifyService{};
