@@ -24,15 +24,9 @@ export type ArchWorkspaceData = {
 	stash: ArchStashMap
 }
 
-/**
- * Workspace Zone that is used within the rottnest ui
- */
-export declare class ArchWorkspaceZone 
-	extends React.Component<ArchWorkspaceZoneData, {}> 
-	implements ArchWorkspace {
+export declare interface ArchZoneComponent extends React.Component<ArchWorkspaceZoneData, {}> {}
 
-	render(): ReactElement;
-}
+
 
 /**
  * Container that will refer to the architecture
