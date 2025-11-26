@@ -28,6 +28,11 @@ declare class RefreshService{
 export declare class ComponentService{
  getIcons(): any
 
+
+ getReactExports(): any;
+
+ getMessageTypes(): any;
+
  getReactExports(): ReactComponentExports; 
 };
 
