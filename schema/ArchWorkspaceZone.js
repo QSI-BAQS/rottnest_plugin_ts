@@ -22,7 +22,6 @@ class WorkspaceTabBar extends React
                 .getServices()
                 .getRefreshService();
             const updateSelected = () => {
-                debugger;
                 if (available) {
                     context.move(ctxkey, ctxdata);
                     refservice.triggerRefresh();
