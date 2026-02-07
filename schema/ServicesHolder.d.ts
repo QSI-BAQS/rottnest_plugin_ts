@@ -30,6 +30,7 @@ declare class NetworkService {
 }
 declare class ZoomService {
     getZoomValue(): number;
+    updateZoomValue(n: number): void;
 }
 declare class InputHookService {
 }
