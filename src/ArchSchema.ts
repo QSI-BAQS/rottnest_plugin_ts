@@ -66,7 +66,8 @@ export interface ArchitectureSchema {
 
   name: string
   
-  createArchitecture<T=any, E=any>(services: ServicesHolder, args?: Map<string, string | number>): ArchitectureObject<T, E>; 
+  createArchitecture<T=any, E=any>(services: ServicesHolder,
+    args?: Map<string, string | number>): ArchitectureObject<T, E>; 
 }
 
 /**

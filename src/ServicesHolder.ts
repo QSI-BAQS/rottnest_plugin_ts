@@ -28,7 +28,6 @@ declare class RefreshService{
 export declare class ComponentService{
  getIcons(): any
 
-
  getReactExports(): any;
 
  getMessageTypes(): any;
@@ -43,6 +42,8 @@ declare class NetworkService{
 };
 declare class ZoomService{
  getZoomValue(): number;
+
+ updateZoomValue(n: number): void;
 }
 declare class InputHookService{};
 declare class HelpService{};
