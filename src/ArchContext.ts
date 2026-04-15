@@ -49,7 +49,7 @@ export const ArchUIContextDefaults: ArchUIContextMapping = {
     .getVisualiser(data)),
   "callgraph"  : (obj: ArchitectureObject, data: any) => (obj
     .getCallGraph(data)),
-  "chart"  : (obj: ArchitectureObject, data: any) => (obj
+  "runchart"  : (obj: ArchitectureObject, data: any) => (obj
     .getRunChart(data)),
 }
 
