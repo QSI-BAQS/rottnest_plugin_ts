@@ -20,7 +20,7 @@ export const ArchUIContextDefaults = {
         .getVisualiser(data)),
     "callgraph": (obj, data) => (obj
         .getCallGraph(data)),
-    "chart": (obj, data) => (obj
+    "runchart": (obj, data) => (obj
         .getRunChart(data)),
 };
 /**
