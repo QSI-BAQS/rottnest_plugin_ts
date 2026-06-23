@@ -21,7 +21,7 @@ export declare class AppServiceClient {
     hookContext(ctx: ASContextHook, evKind: string): void;
     sendObj(message: string, payload: any): void;
     sendMessage(message: string): void;
-    registerReciverKinds(evKind: string, callback: ASRecvCallback): void;
+    registerRecieverKinds(evKind: string, callback: ASRecvCallback): void;
 }
 export type CommDispatch<T> = {
     opkey: string;

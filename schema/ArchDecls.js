@@ -38,7 +38,7 @@ export class CommsActions {
      * Applies an individual binding to the given context
      */
     ApplyBinding(appService, rtc, rtcopr) {
-        appService.registerReciverKinds(rtcopr.evkey, (m) => {
+        appService.registerRecieverKinds(rtcopr.evkey, (m) => {
             rtcopr.evtrigger(appService, rtc, m);
         });
     }
