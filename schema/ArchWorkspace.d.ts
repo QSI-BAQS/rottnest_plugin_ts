@@ -90,6 +90,18 @@ export declare class ArchStashMap {
      */
     get(key: string): any | null;
     /**
+      * Serialized Write
+      * Ensures that the data is json'd and assigned a key
+      * similar to localstorage but temporary
+      */
+    write(key: string, data: any): void;
+    /**
+      * Deserialize Read
+      * Retrieves the string'd object and attempts to
+      * parse the object
+      */
+    read<T = any>(key: string): T | null;
+    /**
      * Clears the current entries within the map
      */
     clear(): void;
