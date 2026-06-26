@@ -1,3 +1,4 @@
+import { ArchContextLiterals, ArchContextSymbols } from "./ArchSymbols";
 /**
  * Default data that can be used by the context
  * Is currently selected on NoArch as it will be the first
@@ -12,16 +13,11 @@ export const ArchUIDefaultData = {
  * the predefined class
  */
 export const ArchUIContextDefaults = {
-    "default": (obj, data) => (obj
-        .getDesigner(data)),
-    "designer": (obj, data) => (obj
-        .getDesigner(data)),
-    "visualiser": (obj, data) => (obj
-        .getVisualiser(data)),
-    "callgraph": (obj, data) => (obj
-        .getCallGraph(data)),
-    "runchart": (obj, data) => (obj
-        .getRunChart(data)),
+    [ArchContextSymbols.Views.Default]: (obj, data) => (obj.getDesigner(data)),
+    [ArchContextSymbols.Views.Designer]: (obj, data) => (obj.getDesigner(data)),
+    [ArchContextSymbols.Views.Visualiser]: (obj, data) => (obj.getVisualiser(data)),
+    [ArchContextSymbols.Views.Callgraph]: (obj, data) => (obj.getCallGraph(data)),
+    [ArchContextSymbols.Views.RunChart]: (obj, data) => (obj.getRunChart(data)),
 };
 /**
  * Concrete answer from the capability query
@@ -32,6 +28,7 @@ export var ArchCapabilityAnswer;
     ArchCapabilityAnswer[ArchCapabilityAnswer["No"] = 1] = "No";
     ArchCapabilityAnswer[ArchCapabilityAnswer["Unknown"] = 2] = "Unknown";
 })(ArchCapabilityAnswer || (ArchCapabilityAnswer = {}));
+;
 /**
  * Query object that is sent to the capabilities object
  */
@@ -107,7 +104,7 @@ export class ArchitectureUIContext {
     defaults;
     switches = ArchUIContextDefaults;
     archObject;
-    cursor = "designer";
+    cursor = ArchContextSymbols.Views.Designer;
     helddata = {};
     /**
      * Initialises the architecture object, defaults outlined to
@@ -127,7 +124,7 @@ export class ArchitectureUIContext {
         let count = 0;
         let keys = [];
         for (const s in this.switches) {
-            if (s !== 'default') {
+            if (s !== ArchContextSymbols.Views.Default) {
                 count += 1;
                 keys.push(s);
             }
@@ -171,8 +168,8 @@ export class ArchitectureUIContext {
      * Goes to the default position/home
      */
     getDefault() {
-        this.cursor = "default";
-        return this.switches['default'](this.archObject, {});
+        this.cursor = ArchContextSymbols.Views.Default;
+        return this.switches[ArchContextSymbols.Views.Default](this.archObject, {});
     }
     /**
      * Gets the current context that is being access
@@ -203,8 +200,8 @@ export class ArchitectureUIContext {
             this.setCurrent(name);
         }
         else {
-            console.error("Unable to change to location");
-            console.error("Are you sure the name is correct?");
+            console.error(ArchContextLiterals.InvalidMove.ErrorChangeView);
+            console.error(ArchContextLiterals.InvalidMove.ErrorChangeViewHint);
         }
     }
 }
