@@ -1,5 +1,11 @@
-import { ArchitectureCallGraph, ArchitectureDesigner,
-  ArchitectureObject, ArchitectureVisualiser } from "./ArchSchema";
+import {
+  ArchitectureCallGraph,
+  ArchitectureDesigner,
+  ArchitectureObject,
+  ArchitectureVisualiser }
+ from "./ArchSchema";
+import { ArchCapabilityLiterals, ArchContextLiterals, ArchContextSymbols }
+  from "./ArchSymbols";
 
 
 /**
@@ -41,24 +47,27 @@ export const ArchUIDefaultData = {
  * the predefined class
  */
 export const ArchUIContextDefaults: ArchUIContextMapping = {
-  "default"    : (obj: ArchitectureObject, data: any) => (obj
-    .getDesigner(data)),
-  "designer"   : (obj: ArchitectureObject, data: any) => (obj
-    .getDesigner(data)),
-  "visualiser" : (obj: ArchitectureObject, data: any) => (obj
-    .getVisualiser(data)),
-  "callgraph"  : (obj: ArchitectureObject, data: any) => (obj
-    .getCallGraph(data)),
-  "runchart"  : (obj: ArchitectureObject, data: any) => (obj
-    .getRunChart(data)),
+  [ArchContextSymbols.Views.Default] :
+    (obj: ArchitectureObject, data: any) => (obj.getDesigner(data)),
+  [ArchContextSymbols.Views.Designer] :
+    (obj: ArchitectureObject, data: any) => (obj.getDesigner(data)),
+  [ArchContextSymbols.Views.Visualiser] :
+    (obj: ArchitectureObject, data: any) => (obj.getVisualiser(data)),
+  [ArchContextSymbols.Views.Callgraph] :
+    (obj: ArchitectureObject, data: any) => (obj.getCallGraph(data)),
+  [ArchContextSymbols.Views.RunChart] :
+    (obj: ArchitectureObject, data: any) => (obj.getRunChart(data)),
 }
 
 /**
  * Standard set of capabilities as outlined
  * by the application
  */
-export type ArchStandardCapabilities = "CanZoom"
-  | "CanNetwork" | "CanJSON"
+export type ArchStandardCapabilities = (
+  typeof ArchCapabilityLiterals.CanZoom |
+  typeof ArchCapabilityLiterals.CanNetwork |
+  typeof ArchCapabilityLiterals.CanJSON
+)
 
 
 /**
@@ -68,7 +77,7 @@ export enum ArchCapabilityAnswer {
   Yes,
   No,
   Unknown
-}
+};
 
 /**
  * Query object that is sent to the capabilities object
@@ -182,7 +191,7 @@ export class ArchitectureUIContext {
   defaults: ArchUIDefaults;
   switches: ArchUIContextMapping = ArchUIContextDefaults;
   archObject: ArchitectureObject;
-  cursor: string = "designer";
+  cursor: string = ArchContextSymbols.Views.Designer;
   helddata: any = {};
 
   /**
@@ -206,7 +215,7 @@ export class ArchitectureUIContext {
     let count = 0;
     let keys = [];
     for(const s in this.switches) {
-      if(s !== 'default') {
+      if(s !== ArchContextSymbols.Views.Default) {
         count += 1;
         keys.push(s);
       }
@@ -258,8 +267,11 @@ export class ArchitectureUIContext {
    * Goes to the default position/home
    */
   getDefault(): ArchContextReturnObj {
-    this.cursor = "default";
-    return this.switches['default'](this.archObject, {});
+    this.cursor = ArchContextSymbols.Views.Default;
+    return this.switches[ArchContextSymbols.Views.Default](
+      this.archObject,
+      {}
+    );
   }
 
   /**
@@ -295,8 +307,8 @@ export class ArchitectureUIContext {
       this.setCurrent(name)
     } else {
     
-      console.error("Unable to change to location");
-      console.error("Are you sure the name is correct?");
+      console.error(ArchContextLiterals.InvalidMove.ErrorChangeView);
+      console.error(ArchContextLiterals.InvalidMove.ErrorChangeViewHint);
     }
   }
   
