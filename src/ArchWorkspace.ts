@@ -126,6 +126,25 @@ export class ArchStashMap {
 		}
 	}
 
+	/**
+	  * Serialized Write
+	  * Ensures that the data is json'd and assigned a key
+	  * similar to localstorage but temporary
+	  */
+	write(key: string, data: any) {
+		this.map.set(key, JSON.stringify(data));
+	}
+
+	/**
+	  * Deserialize Read
+	  * Retrieves the string'd object and attempts to
+	  * parse the object
+	  */
+	read<T=any>(key: string): T | null {
+		const data = this.get(key);
+		return JSON.parse(data);
+	}
+
   /**
    * Clears the current entries within the map
    */
