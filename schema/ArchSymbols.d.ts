@@ -6,8 +6,8 @@ export declare const ArchContextSymbols: {
     Views: {
         Default: string;
         Designer: string;
-        Visualiser: string;
         Callgraph: string;
+        Visualiser: string;
         RunChart: string;
     };
 };
