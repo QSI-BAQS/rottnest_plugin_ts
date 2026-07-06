@@ -63,9 +63,10 @@ export interface ArchitectureProject<T> extends ArchitectureProjectData<T> {
  * that will provide interfaces for sub components
  */
 export interface ArchitectureSchema {
-
+  /** name of the architecture */
   name: string
-  
+
+  /** createArchitecture - constructs an object */
   createArchitecture<T=any, E=any>(services: ServicesHolder,
     args?: Map<string, string | number>): ArchitectureObject<T, E>; 
 }
@@ -73,13 +74,9 @@ export interface ArchitectureSchema {
 /**
  * Constructs a component module, requires props and state
  * types to be defined here
- * 
  */
 export interface ArchitectureComponentModule<P, S> {
-
-  // Return 
   makeComponent(component: React.Component<P, S>): React.ReactElement;
-  
 }
 
 /**
@@ -114,22 +111,26 @@ export class ArchitectureModulesMeta {
     }
   }
 
+  /**
+    * setEnable
+    * Enables the module that is available
+    */
   setEnable(name: string) {
     
-    if(this.modules.includes(name) && !this.available.includes(name)) {
+    if(this.modules.includes(name) && this.available.includes(name)) {
       let idx = this.modules.findIndex((e) => e === name);
-      
-      this.available.push(name);
       this.availability[idx] = true;
     }
   }
-
+  
+  /**
+    * setDisable
+    * Disables the module that is available
+    */
   setDisable(name: string) {
     
     if(this.modules.includes(name) && this.available.includes(name)) {
       let idx = this.modules.findIndex((e) => e === name);
-      
-      this.available.splice(idx, 1);
       this.availability[idx] = false;
     }
   }
@@ -178,6 +179,7 @@ export interface ArchitectureObject<T=any, E=any> {
   // ConnectionManager
   getConnectionManager(): ArchitectureConnectionManager;
 
+  // RunChart
   getRunChart(data?: any): ArchitectureRunChart;
 
   // Extensions 
