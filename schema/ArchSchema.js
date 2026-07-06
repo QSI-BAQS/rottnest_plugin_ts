@@ -26,17 +26,23 @@ export class ArchitectureModulesMeta {
             return null;
         }
     }
+    /**
+      * setEnable
+      * Enables the module that is available
+      */
     setEnable(name) {
-        if (this.modules.includes(name) && !this.available.includes(name)) {
+        if (this.modules.includes(name) && this.available.includes(name)) {
             let idx = this.modules.findIndex((e) => e === name);
-            this.available.push(name);
             this.availability[idx] = true;
         }
     }
+    /**
+      * setDisable
+      * Disables the module that is available
+      */
     setDisable(name) {
         if (this.modules.includes(name) && this.available.includes(name)) {
             let idx = this.modules.findIndex((e) => e === name);
-            this.available.splice(idx, 1);
             this.availability[idx] = false;
         }
     }

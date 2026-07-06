@@ -45,13 +45,14 @@ export interface ArchitectureProject<T> extends ArchitectureProjectData<T> {
  * that will provide interfaces for sub components
  */
 export interface ArchitectureSchema {
+    /** name of the architecture */
     name: string;
+    /** createArchitecture - constructs an object */
     createArchitecture<T = any, E = any>(services: ServicesHolder, args?: Map<string, string | number>): ArchitectureObject<T, E>;
 }
 /**
  * Constructs a component module, requires props and state
  * types to be defined here
- *
  */
 export interface ArchitectureComponentModule<P, S> {
     makeComponent(component: React.Component<P, S>): React.ReactElement;
@@ -71,7 +72,15 @@ export declare class ArchitectureModulesMeta {
      * Gets the key based on an index
      */
     getMetaKey(idx: number): string | null;
+    /**
+      * setEnable
+      * Enables the module that is available
+      */
     setEnable(name: string): void;
+    /**
+      * setDisable
+      * Disables the module that is available
+      */
     setDisable(name: string): void;
 }
 /**
