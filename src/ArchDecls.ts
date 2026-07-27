@@ -24,6 +24,8 @@ export interface ASContextHook {
 export declare class AppServiceMessage {
   constructor(data?: string);
 
+  static make(data: string): AppServiceMessage;
+
   setData(data: string): void;
 
   parseDataTo(container: any): any;
