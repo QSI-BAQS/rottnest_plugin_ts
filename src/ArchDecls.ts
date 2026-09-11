@@ -50,7 +50,7 @@ export declare class AppServiceClient {
 
   sendMessage(message: string): void;
   
-	registerRecieverKinds(evKind: string, 
+	registerReceiverKinds(evKind: string, 
 			     callback: ASRecvCallback): void;
 };
 
