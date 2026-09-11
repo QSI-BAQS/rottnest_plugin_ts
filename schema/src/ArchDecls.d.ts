@@ -8,6 +8,7 @@ export interface ASContextHook {
 }
 export declare class AppServiceMessage {
     constructor(data?: string);
+    static make(data: string): AppServiceMessage;
     setData(data: string): void;
     parseDataTo(container: any): any;
     getJSON(): any;
@@ -21,7 +22,7 @@ export declare class AppServiceClient {
     hookContext(ctx: ASContextHook, evKind: string): void;
     sendObj(message: string, payload: any): void;
     sendMessage(message: string): void;
-    registerRecieverKinds(evKind: string, callback: ASRecvCallback): void;
+    registerReceiverKinds(evKind: string, callback: ASRecvCallback): void;
 }
 export type CommDispatch<T> = {
     opkey: string;
