@@ -24,7 +24,5 @@ export interface ArchActionTracker<T=any> {
   // Performs a redo operation
   performRedo(): void;
 
-  // Performs an action
-  performAction(): void;
   
 }
