@@ -8,7 +8,7 @@
       "DOM",
       "DOM.Iterable"
     ],
-    "rootDir": ".",
+    "rootDir": "src",
     "module": "ESNext",
     "skipLibCheck": true,
     /* Bundler mode */
