@@ -27,7 +27,7 @@ export const ArchContextLiterals = {
   * Using keys to hold the map of literals
   * that we can refer to and compose a class of
   */
-export const ArchCapabilityLiterals = {
+export const ArchCapabilities = {
     CanZoom: "CanZoom",
     CanNetwork: "CanNetwork",
     CanJSON: "CanJSON",

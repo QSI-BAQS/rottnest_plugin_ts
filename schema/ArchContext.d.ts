@@ -1,5 +1,5 @@
 import { ArchitectureCallGraph, ArchitectureDesigner, ArchitectureObject, ArchitectureVisualiser } from "./ArchSchema";
-import { ArchCapabilityLiterals } from "./ArchSymbols";
+import { ArchCapabilities } from "./ArchSymbols";
 /**
  * Return object that is expected from the mapping
  */
@@ -36,7 +36,7 @@ export declare const ArchUIContextDefaults: ArchUIContextMapping;
  * Standard set of capabilities as outlined
  * by the application
  */
-export type ArchStandardCapabilities = (typeof ArchCapabilityLiterals.CanZoom | typeof ArchCapabilityLiterals.CanNetwork | typeof ArchCapabilityLiterals.CanJSON);
+export type ArchStandardCapabilities = (typeof ArchCapabilities.CanZoom | typeof ArchCapabilities.CanNetwork | typeof ArchCapabilities.CanJSON);
 /**
  * Concrete answer from the capability query
  */

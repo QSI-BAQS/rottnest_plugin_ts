@@ -9,6 +9,5 @@ export interface ArchActionTracker<T = any> {
     undo(obj: T): T | null;
     performUndo(): void;
     performRedo(): void;
-    performAction(): void;
 }
 //# sourceMappingURL=ArchActionTracker.d.ts.map
