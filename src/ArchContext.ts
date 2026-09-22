@@ -4,7 +4,7 @@ import {
   ArchitectureObject,
   ArchitectureVisualiser }
  from "./ArchSchema";
-import { ArchCapabilityLiterals, ArchContextLiterals, ArchContextSymbols }
+import { ArchCapabilities, ArchContextLiterals, ArchContextSymbols }
   from "./ArchSymbols";
 
 
@@ -64,9 +64,9 @@ export const ArchUIContextDefaults: ArchUIContextMapping = {
  * by the application
  */
 export type ArchStandardCapabilities = (
-  typeof ArchCapabilityLiterals.CanZoom |
-  typeof ArchCapabilityLiterals.CanNetwork |
-  typeof ArchCapabilityLiterals.CanJSON
+  typeof ArchCapabilities.CanZoom |
+  typeof ArchCapabilities.CanNetwork |
+  typeof ArchCapabilities.CanJSON
 )
 
 

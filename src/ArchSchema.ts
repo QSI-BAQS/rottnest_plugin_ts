@@ -4,6 +4,7 @@ import { AppServiceClient, CommEventOps, CommOpQueue } from "./ArchDecls";
 import { ArchWorkspaceGroup } from "./ArchWorkspace";
 import { ServicesHolder } from "./ServicesHolder";
 
+import React from 'react';
 
 /**
  * Temporarily `any` until we find a suitable wrapper
