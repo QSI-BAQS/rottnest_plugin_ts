@@ -57,6 +57,8 @@ export const ArchUIContextDefaults: ArchUIContextMapping = {
     (obj: ArchitectureObject, data: any) => (obj.getCallGraph(data)),
   [ArchContextSymbols.Views.RunChart] :
     (obj: ArchitectureObject, data: any) => (obj.getRunChart(data)),
+  [ArchContextSymbols.Views.PostProcessing] :
+    (obj: ArchitectureObject, data: any) => (obj.getPostProcessing(data)),
 }
 
 /**
@@ -200,11 +202,21 @@ export class ArchitectureUIContext {
    * WARN: Default object uses quite unsafe instantiation,
    * designed to be overridden
    */
-  constructor(object: ArchitectureObject = (new Object() as any),
-    
-    defaults: ArchUIDefaults = ArchUIDefaultData) {
+  constructor(
+    object: ArchitectureObject = new Object() as any,
+    switches: ArchUIContextMapping = ArchUIContextDefaults,
+    defaults: ArchUIDefaults = ArchUIDefaultData,
+    cursor: string = ArchContextSymbols.Views.Designer) {
+
+    this.cursor = cursor;
+    this.switches = switches;
     this.defaults = defaults;
     this.archObject = object;
+  }
+
+  /** Makes a simple instance of UI Context */
+  static default() {
+    return new ArchitectureUIContext();
   }
   
   /**

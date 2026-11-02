@@ -177,6 +177,8 @@ export interface ArchitectureObject<T=any, E=any> {
   // Formatter module
   getFormatter(): ArchitectureFormatter;
 
+  getPostProcessing(data?: any): ArchitecturePostProcessing;
+
   // ConnectionManager
   getConnectionManager(): ArchitectureConnectionManager;
 
@@ -338,6 +340,12 @@ export interface ArchitectureVisualiser extends ArchitectureWorkspaceFactory,
  * to output a callgraph variation for their architecture
  */
 export interface ArchitectureCallGraph extends ArchitectureWorkspaceFactory,
+  ArchCapabilitiesObject {
+
+}
+
+/** PostProcessing interface - nothing significant */
+export interface ArchitecturePostProcessing extends ArchitectureWorkspaceFactory,
   ArchCapabilitiesObject {
 
 }

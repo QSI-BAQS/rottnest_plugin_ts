@@ -9,7 +9,8 @@ export const ArchContextSymbols = {
     Designer: 'designer',
     Callgraph: 'callgraph',
     Visualiser: 'visualiser',
-    RunChart: 'runchart'
+    RunChart: 'runchart',
+    PostProcessing: 'postprocessing',
   }
 };
 
