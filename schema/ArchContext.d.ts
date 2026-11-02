@@ -124,7 +124,9 @@ export declare class ArchitectureUIContext {
      * WARN: Default object uses quite unsafe instantiation,
      * designed to be overridden
      */
-    constructor(object?: ArchitectureObject, defaults?: ArchUIDefaults);
+    constructor(object?: ArchitectureObject, switches?: ArchUIContextMapping, defaults?: ArchUIDefaults, cursor?: string);
+    /** Makes a simple instance of UI Context */
+    static default(): ArchitectureUIContext;
     /**
      * Gets the tabs that are accessible to the UI
      * Gets the count and tabs

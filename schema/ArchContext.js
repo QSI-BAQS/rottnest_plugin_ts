@@ -18,6 +18,7 @@ export const ArchUIContextDefaults = {
     [ArchContextSymbols.Views.Visualiser]: (obj, data) => (obj.getVisualiser(data)),
     [ArchContextSymbols.Views.Callgraph]: (obj, data) => (obj.getCallGraph(data)),
     [ArchContextSymbols.Views.RunChart]: (obj, data) => (obj.getRunChart(data)),
+    [ArchContextSymbols.Views.PostProcessing]: (obj, data) => (obj.getPostProcessing(data)),
 };
 /**
  * Concrete answer from the capability query
@@ -112,9 +113,15 @@ export class ArchitectureUIContext {
      * WARN: Default object uses quite unsafe instantiation,
      * designed to be overridden
      */
-    constructor(object = new Object(), defaults = ArchUIDefaultData) {
+    constructor(object = new Object(), switches = ArchUIContextDefaults, defaults = ArchUIDefaultData, cursor = ArchContextSymbols.Views.Designer) {
+        this.cursor = cursor;
+        this.switches = switches;
         this.defaults = defaults;
         this.archObject = object;
+    }
+    /** Makes a simple instance of UI Context */
+    static default() {
+        return new ArchitectureUIContext();
     }
     /**
      * Gets the tabs that are accessible to the UI

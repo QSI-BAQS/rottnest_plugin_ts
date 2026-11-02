@@ -103,6 +103,7 @@ export interface ArchitectureObject<T = any, E = any> {
     getCallGraph(data?: any): ArchitectureCallGraph;
     getSerializer(): ArchitectureSerializer<T>;
     getFormatter(): ArchitectureFormatter;
+    getPostProcessing(data?: any): ArchitecturePostProcessing;
     getConnectionManager(): ArchitectureConnectionManager;
     getRunChart(data?: any): ArchitectureRunChart;
     getExtensions(): ArchitectureExtensions<E>;
@@ -191,6 +192,9 @@ export interface ArchitectureVisualiser extends ArchitectureWorkspaceFactory, Ar
  * to output a callgraph variation for their architecture
  */
 export interface ArchitectureCallGraph extends ArchitectureWorkspaceFactory, ArchCapabilitiesObject {
+}
+/** PostProcessing interface - nothing significant */
+export interface ArchitecturePostProcessing extends ArchitectureWorkspaceFactory, ArchCapabilitiesObject {
 }
 /**
  * Extension Return Object, to ensure

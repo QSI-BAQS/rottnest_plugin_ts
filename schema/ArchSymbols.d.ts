@@ -9,6 +9,7 @@ export declare const ArchContextSymbols: {
         Callgraph: string;
         Visualiser: string;
         RunChart: string;
+        PostProcessing: string;
     };
 };
 /**
